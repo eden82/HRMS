@@ -9,16 +9,8 @@ namespace HRMS.Backend.Models
         [Key]
         public int EmployeeID { get; set; }
 
-        // Foreign Keys
-        public int OrganizationId { get; set; }
-        public Organization? Organization { get; set; } 
-
         public int DepartmentId { get; set; }
         public Department? Department { get; set; } 
-
-        public int RoleId { get; set; }
-        [ForeignKey(nameof(RoleId))]
-        public Role? Role { get; set; }
 
         // Personal Info
         [Required, MaxLength(50)]
@@ -64,12 +56,13 @@ namespace HRMS.Backend.Models
 
         public DateTime? JoiningDate { get; set; }
 
-        //[Column(TypeName = "decimal(18,2)")]
-        //public decimal? Salary { get; set; }
         [MaxLength(20)]
         public string? Salary { get; set; }
 
         [MaxLength(10)]
+        public string? Role { get; set; }
+
+        [MaxLength(100)]
         public string? Currency { get; set; }
 
         // Payment Info

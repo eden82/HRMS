@@ -12,22 +12,27 @@ const Header = ({ readPath }) => {
     Performance:"",
     Training:"",
     Announcement:"",
-    Assets:""
-
+    Assets:"",
+    Add_New_Employee:"Enter employee details to create a new profile",
+    All_Organizations: 'Manage all organizations in your HRMS platform',
+    Create_Organization: 'Set up a new organization in your HRMS platform',
+    Organization_Settings: 'Set up a new organization in your HRMS platform',
+    Super_Administrators: 'Manage system administrators and their permissions',
+    User_Statics: ''
 
     }
-  const handleLogout = () => {
-    localStorage.removeItem("jwtToken");
-    window.location.href = "/login";
+
+    const handleLogout = () => {
+        localStorage.removeItem("jwtToken");
+        window.location.href = "/login";
         // or use `useNavigate()` from react-router
-  };
+    };
 
-  return (
-      <header>
-          <button onClick={handleLogout}>Logout</button>
-    </header>
-  );
-
+    return (
+        <header>
+            <button onClick={handleLogout}>Logout</button>
+        </header>
+    );
 
   // Map human-readable titles to object keys
   const keyMap = {
@@ -40,7 +45,16 @@ const Header = ({ readPath }) => {
     "performance":"Performance",
     "training":"Training",
     "announcement":"Announcement",
-    "assets":"Assets"
+    "assets":"Assets",
+    "AddNewemployee": 'Add_New_Employee',
+    "AddNewemployeesecond": 'Add_New_Employee',
+    "Compensation": "Add_New_Employee",
+    "System": "Add_New_Employee",
+    "allorganization": 'All_Organizations',
+    "createorganization": "Create_Organization",
+    "organizationsetting":'Organization_Settings',
+    'superadmin':'Super_Administrators',
+    'userstatics': 'User_Statics'
   }
 
   // Safely access the right key
@@ -50,11 +64,11 @@ const Header = ({ readPath }) => {
     <div className='flex items-center w-full'>
       <header className='w-[calc(100%-3.0625rem)] flex items-center justify-between'>
         <div className='flex flex-col  leading-none space-y-[0.4375rem]'>
-          <h1 className='text-white text-[2rem] font-semibold'>{(keyMap[readPath]) === 'Leave_Management' ? 'Leave Managment' :  `${keyMap[readPath]}` }</h1>
-          <h4 className='text-limegray text-[1rem font-medium'>{description}</h4>
+          <h1 className='text-white text-[2rem] font-semibold'>{keyMap[readPath].replace(/_/g, ' ')}</h1>
+          <h4 className='text-limegray text-[15px] font-medium'>{description}</h4>
         </div>
         <div className='h-full w-[13.375rem] text-nowrap'>
-          <div className='flex items-center  justify-between'>
+          <div className='flex items-center justify-between'>
             <div className='w-[138px]'>
               <span className='text-accountColor font-medium'>Welcome, Benjamin</span>
             </div>

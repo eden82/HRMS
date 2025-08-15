@@ -23,6 +23,7 @@ public class EmployeeDto
     public DateTime? JoiningDate { get; set; }
     public string? Salary { get; set; }
     public string? Currency { get; set; }
+    public string? Role { get; set; }
 
     // Payment Info
     public string? PaymentMethod { get; set; }
@@ -44,9 +45,9 @@ public class EmployeeDto
     public string? ShiftDetails { get; set; }
 
     // Navigation info as *names* (to avoid cycles)
-    public string? OrganizationName { get; set; }
+    
     public string? DepartmentName { get; set; }
-    public string? RoleName { get; set; }
+    
 
     // Tracking
     public DateTime CreatedAt { get; set; }

@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using HRMS.Backend.Models;
+using HRMS.Backend.Data;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System;
-using HRMS.Backend.Data;
+using HRMS.Backend.DTOs;
 
 namespace HRMS.Backend.Controllers
 {
@@ -24,9 +26,7 @@ namespace HRMS.Backend.Controllers
         public async Task<ActionResult<List<EmployeeDto>>> GetEmployees()
         {
             var employees = await _context.Employees
-                .Include(e => e.Organization)
                 .Include(e => e.Department)
-                .Include(e => e.Role)
                 .ToListAsync();
 
             var employeeDtos = employees.Select(employee => new EmployeeDto
@@ -46,6 +46,7 @@ namespace HRMS.Backend.Controllers
                 EmploymentType = employee.EmploymentType,
                 Manager = employee.Manager,
                 JoiningDate = employee.JoiningDate,
+                Role = employee.Role,
                 Salary = employee.Salary,
                 Currency = employee.Currency,
                 PaymentMethod = employee.PaymentMethod,
@@ -59,11 +60,9 @@ namespace HRMS.Backend.Controllers
                 Username = employee.Username,
                 WorkLocation = employee.WorkLocation,
                 ShiftDetails = employee.ShiftDetails,
-                OrganizationName = employee.Organization?.Name,
                 DepartmentName = employee.Department?.DepartmentName,
-                RoleName = employee.Role?.Name,
                 CreatedAt = employee.CreatedAt,
-                UpdatedAt = employee.UpdatedAt,
+                UpdatedAt = employee.UpdatedAt
             }).ToList();
 
             return Ok(employeeDtos);
@@ -74,9 +73,7 @@ namespace HRMS.Backend.Controllers
         public async Task<ActionResult<EmployeeDto>> GetEmployee(int id)
         {
             var employee = await _context.Employees
-                .Include(e => e.Organization)
                 .Include(e => e.Department)
-                .Include(e => e.Role)
                 .FirstOrDefaultAsync(e => e.EmployeeID == id);
 
             if (employee == null)
@@ -99,6 +96,7 @@ namespace HRMS.Backend.Controllers
                 EmploymentType = employee.EmploymentType,
                 Manager = employee.Manager,
                 JoiningDate = employee.JoiningDate,
+                Role = employee.Role,
                 Salary = employee.Salary,
                 Currency = employee.Currency,
                 PaymentMethod = employee.PaymentMethod,
@@ -112,21 +110,17 @@ namespace HRMS.Backend.Controllers
                 Username = employee.Username,
                 WorkLocation = employee.WorkLocation,
                 ShiftDetails = employee.ShiftDetails,
-                OrganizationName = employee.Organization?.Name,
                 DepartmentName = employee.Department?.DepartmentName,
-                RoleName = employee.Role?.Name,
                 CreatedAt = employee.CreatedAt,
-                UpdatedAt = employee.UpdatedAt,
+                UpdatedAt = employee.UpdatedAt
             };
-
 
             return Ok(employeeDto);
         }
 
-
         // POST: api/employees
         [HttpPost]
-        public async Task<ActionResult<Employee>> CreateEmployee([FromBody] Employee employee)
+        public async Task<ActionResult<EmployeeDto>> CreateEmployee([FromBody] Employee employee)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
@@ -137,70 +131,40 @@ namespace HRMS.Backend.Controllers
             _context.Employees.Add(employee);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetEmployee), new { id = employee.EmployeeID }, employee);
+            // Map to DTO
+            var employeeDto = new EmployeeDto
+            {
+                EmployeeID = employee.EmployeeID,
+                FirstName = employee.FirstName,
+                LastName = employee.LastName,
+                DateOfBirth = employee.DateOfBirth,
+                DepartmentName = employee.Department?.DepartmentName,
+                CreatedAt = employee.CreatedAt,
+                UpdatedAt = employee.UpdatedAt
+            };
+
+            return CreatedAtAction(nameof(GetEmployee), new { id = employee.EmployeeID }, employeeDto);
         }
 
         // PUT: api/employees/{id}
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateEmployee(int id, [FromBody] EmployeeUpdateDto dto)
+        public async Task<IActionResult> UpdateEmployee(int id, [FromBody] Employee employee)
         {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (id != employee.EmployeeID)
+                return BadRequest();
 
-            var employee = await _context.Employees.FindAsync(id);
-            if (employee == null)
+            var existingEmployee = await _context.Employees.FindAsync(id);
+            if (existingEmployee == null)
                 return NotFound();
 
-            // Update fields if dto properties are not null (for optional updates)
-            if (dto.FirstName != null) employee.FirstName = dto.FirstName;
-            if (dto.LastName != null) employee.LastName = dto.LastName;
-            if (dto.DateOfBirth.HasValue) employee.DateOfBirth = dto.DateOfBirth.Value;
-            if (dto.Gender != null) employee.Gender = dto.Gender;
-            if (dto.Nationality != null) employee.Nationality = dto.Nationality;
-            if (dto.MaritalStatus != null) employee.MaritalStatus = dto.MaritalStatus;
-            if (dto.Email != null) employee.Email = dto.Email;
-            if (dto.PhoneNumber != null) employee.PhoneNumber = dto.PhoneNumber;
-            if (dto.Address != null) employee.Address = dto.Address;
-            if (dto.EmergencyContact != null) employee.EmergencyContact = dto.EmergencyContact;
-            if (dto.JobTitle != null) employee.JobTitle = dto.JobTitle;
-            if (dto.EmploymentType != null) employee.EmploymentType = dto.EmploymentType;
-            if (dto.Manager != null) employee.Manager = dto.Manager;
-            if (dto.JoiningDate.HasValue) employee.JoiningDate = dto.JoiningDate.Value;
-            if (dto.Salary != null) employee.Salary = dto.Salary;
-            if (dto.Currency != null) employee.Currency = dto.Currency;
-            if (dto.PaymentMethod != null) employee.PaymentMethod = dto.PaymentMethod;
-            if (dto.BankAccountNumber != null) employee.BankAccountNumber = dto.BankAccountNumber;
-            if (dto.TaxIdentificationNumber != null) employee.TaxIdentificationNumber = dto.TaxIdentificationNumber;
-            if (dto.BenefitsEnrollment != null) employee.BenefitsEnrollment = dto.BenefitsEnrollment;
-            if (dto.PassportNumber != null) employee.PassportNumber = dto.PassportNumber;
-            if (dto.ResumePath != null) employee.ResumePath = dto.ResumePath;
-            if (dto.ContractFilePath != null) employee.ContractFilePath = dto.ContractFilePath;
-            if (dto.CertificationPath != null) employee.CertificationPath = dto.CertificationPath;
-            if (dto.Username != null) employee.Username = dto.Username;
-            if (dto.PasswordHash != null) employee.PasswordHash = dto.PasswordHash; // Be careful updating passwords!
-            if (dto.WorkLocation != null) employee.WorkLocation = dto.WorkLocation;
-            if (dto.ShiftDetails != null) employee.ShiftDetails = dto.ShiftDetails;
-            if (dto.DepartmentId.HasValue) employee.DepartmentId = dto.DepartmentId.Value;
-            if (dto.RoleId.HasValue) employee.RoleId = dto.RoleId.Value;
-            if (dto.OrganizationId.HasValue) employee.OrganizationId = dto.OrganizationId.Value;
+            // Update fields
+            _context.Entry(existingEmployee).CurrentValues.SetValues(employee);
+            existingEmployee.UpdatedAt = DateTime.UtcNow;
 
-            employee.UpdatedAt = DateTime.UtcNow;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.Employees.Any(e => e.EmployeeID == id))
-                    return NotFound();
-                else
-                    throw;
-            }
+            await _context.SaveChangesAsync();
 
             return NoContent();
         }
-
 
         // DELETE: api/employees/{id}
         [HttpDelete("{id}")]
@@ -214,11 +178,6 @@ namespace HRMS.Backend.Controllers
             await _context.SaveChangesAsync();
 
             return NoContent();
-        }
-
-        private bool EmployeeExists(int id)
-        {
-            return _context.Employees.Any(e => e.EmployeeID == id);
         }
     }
 }

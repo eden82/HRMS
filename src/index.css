@@ -12,6 +12,12 @@
   --color-limegray:#5D6150;
   --color-blackish:#1B1F0E;
   --color-accountColor:#899072;
+  --color-input: #3F4236;
+  --color-inputBack: #1D2015;
+  --color-formColor: #DFDFDF;
+  --color-limeLight: #899072;
+  --color-yellowCust:#F7AB1E;
+  --color-Error:#E3694A;
 }
 @layer components{
   .iconheader {
@@ -37,7 +43,9 @@
   .cardDash{
     @apply w-[28rem] h-[14.8125rem] border border-none  rounded-[1.875rem] p-[2.1875rem]
   }
-
+  .carDash1{
+    @apply w-[29.375rem] h-[14.8125rem] border border-none  rounded-[1.875rem] p-[2.1875rem]
+  }
   .center-center{
     @apply flex justify-center items-center
   }
@@ -52,6 +60,26 @@
   }
   .textLimegray{
     @apply text-[0.9375rem] text-limegray font-medium
+  }
+  .textLimelight{
+    @apply text-[0.9375rem] text-limeLight font-medium
+  }
+
+  .textWhite{
+    @apply text-formColor text-xl font-semibold
+  }
+  .textFormColor{
+    @apply text-formColor text-xl font-semibold
+  }
+
+  .textFormColor1{
+    @apply text-formColor text-[1rem] font-semibold
+  }
+  .inputMod{
+    @apply bg-inputBack w-full h-[3.125rem] placeholder-input text-formColor rounded-[10px] pl-[1.1875rem]
+  }
+  .inputModfile{
+    @apply flex justify-center items-center border h-[3.125rem] w-full gap-[0.6875rem] bg-inputBack rounded-[10px] 
   }
 }
 
@@ -86,4 +114,17 @@
 
 .scrollBarDash::-webkit-scrollbar-thumb {
   background-color: #BEE532; 
+}
+
+.organizationCard{
+  @apply  border border-graysh/30 flex flex-col justify-center pl-[2rem] w-[21.0625rem] h-[13.8125rem] rounded-[1.375rem] cursor-pointer
+
+}
+
+.organizationCard1{
+  @apply border border-graysh/30 flex flex-col justify-center w-[21.0625rem] h-[13.8125rem] rounded-[1.375rem] cursor-pointer
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+filter: invert(100%) sepia(20%) saturate(7445%) hue-rotate(17deg) brightness(102%) contrast(86%);
 }

@@ -3,36 +3,26 @@ import { jwtDecode } from "jwt-decode";
 
 
 
-const ProtectedRoute = () => {
-    const token = localStorage.getItem("jwtToken");
-    console.log("Checking protected route");
-    console.log("Token found:", token);
 
-    if (!token) {
-        console.log("No token, redirecting to login");
-        return <Navigate to="/login" replace />;
-    }
+const ProtectedRoute = ({ allowedRoles }) => {
+    const token = localStorage.getItem("jwtToken");
+
+    if (!token) return <Navigate to="/login" />;
 
     try {
         const decoded = jwtDecode(token);
-        console.log("Decoded token:", decoded);
+        const role = decoded["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"];
 
-        const expiry = decoded.exp * 1000;
-        console.log("Token expiry (ms):", expiry);
-        console.log("Current time (ms):", Date.now());
-
-        if (Date.now() >= expiry) {
-            localStorage.removeItem("jwtToken");
-            console.log("Token expired, redirecting to login");
-            return <Navigate to="/login" replace />;
+        if (allowedRoles && !allowedRoles.includes(role)) {
+            // Role not allowed
+            return <Navigate to="/" />;
         }
-    } catch (err) {
-        console.error("Invalid token, redirecting to login", err);
-        return <Navigate to="/login" replace />;
-    }
 
-    console.log("Token valid, rendering protected route");
-    return <Outlet />;
+        return <Outlet />;
+    } catch (error) {
+        console.error("Invalid token:", error);
+        return <Navigate to="/login" />;
+    }
 };
 
 export default ProtectedRoute;

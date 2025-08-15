@@ -23,5 +23,7 @@ namespace HRMS.Backend.Models
 
         // Navigation property for child departments
         public ICollection<Department> ChildDepartments { get; set; } = new List<Department>();
+
+        public ICollection<Employee> Employees { get; set; } = new List<Employee>();
     }
 }

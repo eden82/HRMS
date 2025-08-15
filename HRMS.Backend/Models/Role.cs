@@ -8,6 +8,5 @@ namespace HRMS.Backend.Models
         public string Description { get; set; } = null!;
 
         public Tenant Tenant { get; set; } = null!;
-        public ICollection<User> Users { get; set; } = new List<User>();
     }
 }

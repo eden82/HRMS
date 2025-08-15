@@ -88,8 +88,8 @@ namespace HRMS.Backend.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Currency")
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime>("DateOfBirth")
                         .HasColumnType("datetime2");
@@ -142,9 +142,6 @@ namespace HRMS.Backend.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("OrganizationId")
-                        .HasColumnType("int");
-
                     b.Property<string>("PassportNumber")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -165,8 +162,9 @@ namespace HRMS.Backend.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<int>("RoleId")
-                        .HasColumnType("int");
+                    b.Property<string>("Role")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<string>("Salary")
                         .HasMaxLength(20)
@@ -198,10 +196,6 @@ namespace HRMS.Backend.Migrations
 
                     b.HasIndex("DepartmentId");
 
-                    b.HasIndex("OrganizationId");
-
-                    b.HasIndex("RoleId");
-
                     b.HasIndex("TenantId");
 
                     b.ToTable("Employees");
@@ -215,24 +209,77 @@ namespace HRMS.Backend.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AdminEmail")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("AdminFirstName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("AdminLastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("AdminPhone")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<bool>("AttendanceTimeTracking")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("CompanySize")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("CountryCode")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("LogoUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Domain")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<bool>("EmployeeManagement")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Industry")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<bool>("LeaveManagement")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
+                    b.Property<bool>("PerformanceManagement")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RecruitmentATS")
+                        .HasColumnType("bit");
+
                     b.Property<int>("TenantId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Timezone")
+                    b.Property<string>("TimeZone")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("TrainingDevelopment")
+                        .HasColumnType("bit");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -268,29 +315,6 @@ namespace HRMS.Backend.Migrations
                     b.HasIndex("TenantId");
 
                     b.ToTable("Roles");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Description = "System Administrator",
-                            Name = "Admin",
-                            TenantId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Description = "Human Resource",
-                            Name = "HR",
-                            TenantId = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Description = "Regular Employee",
-                            Name = "Employee",
-                            TenantId = 1
-                        });
                 });
 
             modelBuilder.Entity("HRMS.Backend.Models.Tenant", b =>
@@ -320,15 +344,6 @@ namespace HRMS.Backend.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Tenants");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Domain = "tenant1.example.com",
-                            Name = "Tenant One"
-                        });
                 });
 
             modelBuilder.Entity("HRMS.Backend.Models.User", b =>
@@ -351,17 +366,25 @@ namespace HRMS.Backend.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
+                    b.Property<int?>("OrganizationId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("PasswordHash")
+                    b.Property<int?>("OrganizationId1")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Password")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("RoleId")
-                        .HasColumnType("int");
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("TenantId")
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("TenantId")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -373,25 +396,13 @@ namespace HRMS.Backend.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("RoleId");
+                    b.HasIndex("OrganizationId");
+
+                    b.HasIndex("OrganizationId1");
 
                     b.HasIndex("TenantId");
 
                     b.ToTable("Users");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "admin@example.com",
-                            FullName = "System Admin",
-                            IsActive = true,
-                            PasswordHash = "admin123",
-                            RoleId = 1,
-                            TenantId = 1,
-                            Username = "admin"
-                        });
                 });
 
             modelBuilder.Entity("HRMS.Backend.Models.Department", b =>
@@ -414,21 +425,9 @@ namespace HRMS.Backend.Migrations
             modelBuilder.Entity("HRMS.Backend.Models.Employee", b =>
                 {
                     b.HasOne("HRMS.Backend.Models.Department", "Department")
-                        .WithMany()
+                        .WithMany("Employees")
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("HRMS.Backend.Models.Organization", "Organization")
-                        .WithMany("Employees")
-                        .HasForeignKey("OrganizationId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("HRMS.Backend.Models.Role", "Role")
-                        .WithMany()
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("HRMS.Backend.Models.Tenant", null)
@@ -436,10 +435,6 @@ namespace HRMS.Backend.Migrations
                         .HasForeignKey("TenantId");
 
                     b.Navigation("Department");
-
-                    b.Navigation("Organization");
-
-                    b.Navigation("Role");
                 });
 
             modelBuilder.Entity("HRMS.Backend.Models.Organization", b =>
@@ -466,38 +461,32 @@ namespace HRMS.Backend.Migrations
 
             modelBuilder.Entity("HRMS.Backend.Models.User", b =>
                 {
-                    b.HasOne("HRMS.Backend.Models.Role", "Role")
+                    b.HasOne("HRMS.Backend.Models.Organization", null)
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("HRMS.Backend.Models.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId1");
+
+                    b.HasOne("HRMS.Backend.Models.Tenant", null)
                         .WithMany("Users")
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("TenantId");
 
-                    b.HasOne("HRMS.Backend.Models.Tenant", "Tenant")
-                        .WithMany("Users")
-                        .HasForeignKey("TenantId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Role");
-
-                    b.Navigation("Tenant");
+                    b.Navigation("Organization");
                 });
 
             modelBuilder.Entity("HRMS.Backend.Models.Department", b =>
                 {
                     b.Navigation("ChildDepartments");
+
+                    b.Navigation("Employees");
                 });
 
             modelBuilder.Entity("HRMS.Backend.Models.Organization", b =>
                 {
                     b.Navigation("Departments");
-
-                    b.Navigation("Employees");
-                });
-
-            modelBuilder.Entity("HRMS.Backend.Models.Role", b =>
-                {
-                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("HRMS.Backend.Models.Tenant", b =>
